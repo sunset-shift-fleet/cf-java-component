@@ -181,7 +181,8 @@
 	<repositories>
 		<repository>
 			<id>spring-milestones</id>
-			<url>https://repo.springsource.org/milestone</url>
+			<!-- <url>https://repo.springsource.org/milestone</url> -->
+			<url>https://repo.spring.io/milestone/</url>
 			<snapshots>
 				<enabled>true</enabled>
 			</snapshots>
