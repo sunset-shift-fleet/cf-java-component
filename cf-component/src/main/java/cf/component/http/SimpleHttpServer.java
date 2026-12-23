@@ -209,8 +209,8 @@ public class SimpleHttpServer implements Closeable {
 		public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
 			LOGGER.error(cause.getMessage(), cause);
 			if (ctx.channel().isOpen()) {
-				if (cause instanceof RequestException exception) {
-					sendError(ctx, exception.getStatus(), cause.getMessage());
+				if (cause instanceof RequestException) {
+					sendError(ctx, ((RequestException) cause).getStatus(), cause.getMessage());
 				} else {
 					sendError(ctx, HttpResponseStatus.INTERNAL_SERVER_ERROR, cause.getMessage());
 				}

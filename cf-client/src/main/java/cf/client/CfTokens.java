@@ -23,6 +23,7 @@ import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +34,7 @@ import java.util.UUID;
  * @author Mike Heath
  */
 public class CfTokens {
-	private static final Path VMC_PATH = Path.of(System.getProperty("user.home"), ".cf");
+	private static final Path VMC_PATH = Paths.get(System.getProperty("user.home"), ".cf");
 
 	private final String target;
 	private final Map<String, CfToken> tokens;

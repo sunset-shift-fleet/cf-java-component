@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 
@@ -36,12 +37,12 @@ public class PidFile implements Closeable {
 		if (pid == null) {
 			pidFile = null;
 		} else {
-			pidFile = Path.of(pidFileName);
+			pidFile = Paths.get(pidFileName);
 			if (Files.exists(pidFile)) {
 				final List<String> existingPidLines = Files.readAllLines(pidFile, Charset.defaultCharset());
 				if (existingPidLines.size() > 0) {
 					final String existingPid = existingPidLines.get(0).trim();
-					final Path existingProcess = Path.of("proc", existingPid);
+					final Path existingProcess = Paths.get("proc", existingPid);
 					if (Files.exists(existingProcess)) {
 						throw new Error("Process is already running with pid " + existingPid);
 					}
