@@ -179,8 +179,7 @@ public class CfComponentConfiguration implements InitializingBean, DisposableBea
 
 	@Override
 	public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-		if (beanFactory instanceof ConfigurableBeanFactory) {
-			final ConfigurableBeanFactory cbf = (ConfigurableBeanFactory) beanFactory;
+		if (beanFactory instanceof ConfigurableBeanFactory cbf) {
 			expressionResolver = cbf.getBeanExpressionResolver();
 			expressionContext = new BeanExpressionContext(cbf, cbf.getRegisteredScope(ConfigurableBeanFactory.SCOPE_PROTOTYPE));
 		} else {

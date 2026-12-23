@@ -132,8 +132,7 @@ class ServiceBrokerConfiguration implements ImportAware, ApplicationContextAware
 
 	@Override
 	public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-		if (beanFactory instanceof ConfigurableBeanFactory) {
-			final ConfigurableBeanFactory cbf = (ConfigurableBeanFactory) beanFactory;
+		if (beanFactory instanceof ConfigurableBeanFactory cbf) {
 			expressionResolver = new BeanExpressionResolver() {
 				@Override
 				public Object evaluate(String expression, BeanExpressionContext beanExpressionContext) throws BeansException {
