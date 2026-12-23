@@ -81,6 +81,8 @@ class ServiceBrokerConfiguration implements ImportAware, ApplicationContextAware
 
 	@Bean SimpleUrlHandlerMapping catalogHandlerMapping() {
 		final SimpleUrlHandlerMapping handlerMapping = new SimpleUrlHandlerMapping();
+		urlMap.put(Constants.CATALOG_URI, catalogHandler());
+		urlMap.put("/v2/service_instances/**", serviceBrokerHandler());
 		handlerMapping.setUrlMap(urlMap);
 		handlerMapping.setOrder(0);
 		return handlerMapping;
@@ -121,8 +123,6 @@ class ServiceBrokerConfiguration implements ImportAware, ApplicationContextAware
 
 	@Override
 	public void afterPropertiesSet() throws Exception {
-		urlMap.put(Constants.CATALOG_URI, catalogHandler());
-		urlMap.put("/v2/service_instances/**", serviceBrokerHandler());
 	}
 
 	@Override
@@ -132,8 +132,7 @@ class ServiceBrokerConfiguration implements ImportAware, ApplicationContextAware
 
 	@Override
 	public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
-		if (beanFactory instanceof ConfigurableBeanFactory) {
-			final ConfigurableBeanFactory cbf = (ConfigurableBeanFactory) beanFactory;
+		if (beanFactory instanceof ConfigurableBeanFactory cbf) {
 			expressionResolver = new BeanExpressionResolver() {
 				@Override
 				public Object evaluate(String expression, BeanExpressionContext beanExpressionContext) throws BeansException {

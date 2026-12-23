@@ -25,6 +25,11 @@
 			<groupId>com.github.cloudfoundry-community</groupId>
 			<artifactId>nats-client-spring</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>1.0.3</version>
+		</dependency>
 
 		<dependency>
 			<groupId>com.github.cloudfoundry-community</groupId>
