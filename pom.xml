@@ -28,9 +28,9 @@
 		<netty.version>4.0.27.Final</netty.version>
 		<slf4j.version>1.7.32</slf4j.version>
 		<snakeyaml.version>1.28</snakeyaml.version>
-		<springBoot.version>2.5.5</springBoot.version>
+		<springBoot.version>2.7.18</springBoot.version>
 		<testng.version>6.9.10</testng.version>
-		<commons-codec.version>1.17.2</commons-codec.version>
+		<commons-codec.version>1.23.0</commons-codec.version>
 	</properties>
 
 	<modules>
